@@ -35,7 +35,20 @@
             return $this->saldo * self::$interes*1;
         }
     
-    
+        // Método que transfiere saldo a otra cuenta
+        public function transfiere($cuentaDestino, $cantidad){
+            if ($this->saldo >=$cantidad) {
+                // Primera opcion
+                $this->saldo = $this->saldo-$cantidad;
+                $cuentaDestino->saldo=$cuentaDestino->saldo+$cantidad;
+
+                // segunda opcion
+                /*$this->reintegro($cantidad);
+                $cuentaDestino->ingreso($cantidad);*/
+            }
+        }
+
+
         // Getters y setters
         public function getSaldo() {
             return $this->saldo;

@@ -40,5 +40,24 @@ require_once("clases/Cuenta.php");
     <p>Interes de la cuenta <?= Cuenta::getInteres() ?></p>
     <p>Interes anual <?=$cuentaInma->calculaInteresAnual()?> </p>
 
+    <p>Transfiriendo 200 euros de Inma a Pedro </p>
+    <?php
+        $cuentaInma->transfiere($cuentaPedro, 200);
+    ?>
+    <p>Cuenta de Pedro</p>
+    <?= $cuentaPedro ?>
+    <p>Cuenta de Inma</p>
+    <?= $cuentaInma ?>
+
+    <p>Transfiriendo 1000 euros de Pedro a Inma </p>
+
+     <?php
+        $cuentaPedro->transfiere($cuentaInma, 1000);
+    ?>
+    <p>Cuenta de Pedro</p>
+    <?= $cuentaPedro ?>
+    <p>Cuenta de Inma</p>
+    <?= $cuentaInma ?>
+
 </body>
 </html>
